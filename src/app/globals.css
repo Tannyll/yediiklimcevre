@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Palette derived directly from public/logo.pdf */
+  --color-forest-950: #162a20;
+  --color-forest-900: #213c2e;
+  --color-forest-800: #2b4d3b;
+  --color-forest-700: #37614a;
+
+  --color-leaf-600: #46643e;
+  --color-leaf-500: #698849;
+  --color-leaf-400: #85a463;
+
+  --color-sage-50: #f3f6f2;
+  --color-sage-100: #e7ede5;
+  --color-sage-200: #d1ddd0;
+  --color-sage-300: #aebfad;
+
+  --color-gold-100: #f7f2e4;
+  --color-gold-300: #dec98d;
+  --color-gold-400: #ccb473;
+  --color-gold-500: #b2954e;
+  --color-gold-600: #8a7031;
+
+  --color-alabaster: #fafbf8;
+  --color-paper: #ffffff;
+  --color-hairline: #dfe5de;
+  --color-ink-900: #17241d;
+  --color-ink-700: #3d4d44;
+  --color-ink-500: #64756c;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-alabaster);
+    color: var(--color-ink-900);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-alabaster);
+    color: var(--color-ink-900);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-forest-900);
+    color: var(--color-alabaster);
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: -0.028em;
+}
+
+.tabular-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
