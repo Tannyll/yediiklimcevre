@@ -1,6 +1,6 @@
 import path from "path";
 import type { NextConfig } from "next";
-
+//not
 const nextConfig: NextConfig = {
   ...(process.env.DOCKER_BUILD === "1" ? { output: "standalone" } : {}),
   outputFileTracingRoot: path.join(__dirname),
