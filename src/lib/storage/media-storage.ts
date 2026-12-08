@@ -4,8 +4,8 @@ import path from "node:path";
 import { del, put } from "@vercel/blob";
 import { slugifyTurkish } from "@/lib/validation/admin";
 
-const MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB
-const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024; // 10 MB
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB (Vercel serverless 4.5 MB sınırı altında)
+const MAX_DOCUMENT_BYTES = 4 * 1024 * 1024; // 4 MB
 
 interface MimeRule {
   readonly ext: string;
@@ -36,7 +36,6 @@ const IMAGE_MIME_RULES: Record<string, MimeRule> = {
 };
 
 const DOCUMENT_MIME_RULES: Record<string, MimeRule> = {
-  ...IMAGE_MIME_RULES,
   "application/pdf": {
     ext: "pdf",
     verifyMagic: (buf) => buf.length >= 4 && buf.subarray(0, 4).toString("ascii") === "%PDF",
@@ -69,7 +68,7 @@ class AdaptiveMediaStorage implements MediaStorageService {
     if (!rule) {
       throw new Error(
         kind === "document"
-          ? "Yalnızca PDF, JPG, PNG veya WebP formatında dosyalar yüklenebilir."
+          ? "Yalnızca PDF (.pdf) formatında belge yüklenebilir."
           : "Yalnızca JPG, PNG veya WebP formatında görseller yüklenebilir."
       );
     }

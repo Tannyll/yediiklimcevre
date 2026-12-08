@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, FileText } from "lucide-react";
 import type { CertificationItem } from "@/types/domain";
 import { Modal } from "@/components/ui/Modal";
 import { Tag } from "@/components/ui/Tag";
@@ -24,10 +24,17 @@ export function CertificationGrid({
     <>
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {certifications.map((item) => (
-          <button
+          <div
             key={item.id}
-            type="button"
+            role="button"
+            tabIndex={0}
             onClick={() => setSelected(item)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setSelected(item);
+              }
+            }}
             className={cn(
               "group flex flex-col justify-between text-left p-6 border rounded-xs transition-colors cursor-pointer",
               isDark
@@ -71,7 +78,7 @@ export function CertificationGrid({
 
             <div
               className={cn(
-                "mt-6 pt-4 border-t flex items-center justify-between text-xs",
+                "mt-6 pt-4 border-t flex flex-wrap items-center justify-between gap-2 text-xs",
                 isDark ? "border-white/10 text-sage-200/80" : "border-hairline text-ink-500"
               )}
             >
@@ -82,16 +89,36 @@ export function CertificationGrid({
                 />
                 <span>{item.status}</span>
               </span>
-              <span
-                className={cn(
-                  "font-medium underline-offset-4 group-hover:underline",
-                  isDark ? "text-gold-300" : "text-forest-900"
-                )}
-              >
-                Kapsamı Görüntüle
-              </span>
+
+              <div className="flex items-center gap-3">
+                {item.documentUrl ? (
+                  <a
+                    href={item.documentUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className={cn(
+                      "inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold border rounded-xs transition-colors",
+                      isDark
+                        ? "bg-gold-400/20 text-gold-300 border-gold-400/40 hover:bg-gold-400 hover:text-forest-950"
+                        : "bg-gold-100 text-gold-600 border-gold-400/50 hover:bg-gold-400 hover:text-forest-950"
+                    )}
+                  >
+                    <FileText className="h-3 w-3" aria-hidden="true" />
+                    <span>Belge (PDF)</span>
+                  </a>
+                ) : null}
+                <span
+                  className={cn(
+                    "font-medium underline-offset-4 group-hover:underline",
+                    isDark ? "text-gold-300" : "text-forest-900"
+                  )}
+                >
+                  Kapsam
+                </span>
+              </div>
             </div>
-          </button>
+          </div>
         ))}
       </div>
 

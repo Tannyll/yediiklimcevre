@@ -174,7 +174,7 @@ export function CertificationEditorForm({ certification }: CertificationEditorFo
 
         <div className="space-y-2 pt-2 border-t border-hairline">
           <p className="block text-xs font-semibold text-ink-900">
-            Resmi Belge / Sertifika Dosyası (İsteğe bağlı — PDF veya Görsel)
+            Resmi Belge / Sertifika Dosyası (İsteğe bağlı — Yalnızca PDF)
           </p>
           <DocumentUploader
             name="documentUrl"

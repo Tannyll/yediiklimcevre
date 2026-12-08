@@ -34,6 +34,19 @@ export function ImageUploader({
     if (!file) return;
 
     setUploadError(null);
+
+    if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
+      setUploadError("Yalnızca JPG, PNG veya WebP formatında görsel yüklenebilir.");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+      setUploadError("Görsel boyutu en fazla 4 MB olabilir.");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
     setUploading(true);
 
     try {
@@ -46,7 +59,19 @@ export function ImageUploader({
         body: formData,
       });
 
-      const body = (await response.json()) as { url?: string; error?: string };
+      if (response.status === 413) {
+        setUploadError("Görsel boyutu sunucu sınırını (4 MB) aşıyor. Lütfen daha küçük bir dosya seçin.");
+        return;
+      }
+
+      const rawText = await response.text();
+      let body: { url?: string; error?: string } = {};
+      try {
+        body = JSON.parse(rawText) as { url?: string; error?: string };
+      } catch {
+        // Non-JSON response fallback
+      }
+
       if (!response.ok || !body.url) {
         setUploadError(body.error ?? "Görsel yüklenemedi.");
         return;
@@ -54,7 +79,7 @@ export function ImageUploader({
 
       onChange(body.url);
     } catch {
-      setUploadError("Ağ hatası nedeniyle görsel yüklenemedi.");
+      setUploadError("Bağlantı hatası nedeniyle görsel yüklenemedi.");
     } finally {
       setUploading(false);
       if (fileInputRef.current) {

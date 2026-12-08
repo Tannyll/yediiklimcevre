@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import type { CertificationItem } from "@/types/domain";
 import { siteConfig } from "@/data/site";
 import { Container } from "@/components/ui/Container";
@@ -68,29 +68,48 @@ export function HomeCredentialsSection({ certifications }: HomeCredentialsSectio
           {/* Interactive architectural ledger of authorizations & standards */}
           <div className="lg:col-span-8 bg-paper border border-hairline rounded-xs divide-y divide-hairline">
             {certifications.map((item) => (
-              <button
+              <div
                 key={item.id}
-                type="button"
                 onClick={() => setSelected(item)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setSelected(item);
+                  }
+                }}
                 className="group w-full px-6 py-5 text-left grid gap-3 sm:grid-cols-12 sm:items-center hover:bg-sage-50/70 transition-colors cursor-pointer"
               >
                 <div className="sm:col-span-3">
                   <p className="tabular-meta text-xs font-medium text-gold-600">{item.code}</p>
                   <p className="text-[11px] text-ink-500 mt-0.5">{item.category}</p>
                 </div>
-                <div className="sm:col-span-7 space-y-1">
+                <div className="sm:col-span-6 space-y-1">
                   <h3 className="text-[15px] font-semibold text-forest-900 group-hover:text-leaf-600 transition-colors">
                     {item.title}
                   </h3>
                   <p className="text-xs text-ink-500 line-clamp-1">{item.authority}</p>
                 </div>
-                <div className="sm:col-span-2 flex sm:justify-end">
+                <div className="sm:col-span-3 flex flex-wrap sm:justify-end items-center gap-3">
+                  {item.documentUrl ? (
+                    <a
+                      href={item.documentUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold bg-gold-100 text-gold-600 border border-gold-400/50 hover:bg-gold-400 hover:text-forest-950 transition-colors rounded-xs"
+                    >
+                      <FileText className="h-3 w-3" aria-hidden="true" />
+                      <span>PDF</span>
+                    </a>
+                  ) : null}
                   <span className="inline-flex items-center gap-1 text-xs font-medium text-forest-900 group-hover:text-leaf-600">
                     <span>Detay</span>
                     <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
                 </div>
-              </button>
+              </div>
             ))}
           </div>
         </div>

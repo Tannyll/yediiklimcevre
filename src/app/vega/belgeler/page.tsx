@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Pencil, Plus } from "lucide-react";
+import { FileText, Pencil, Plus } from "lucide-react";
 import { PANEL_PATHS } from "@/lib/auth/paths";
 import { requireAdminSession } from "@/lib/auth/session";
 import { certificationRepository } from "@/lib/repositories/certification-repository";
@@ -56,6 +56,17 @@ export default async function AdminCertificationsPage() {
                       <Tag tone={cert.status === "Aktif" ? "neutral" : "gold"}>
                         {cert.status}
                       </Tag>
+                      {cert.documentUrl ? (
+                        <a
+                          href={cert.documentUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold bg-gold-100 text-gold-600 border border-gold-400/50 rounded-xs hover:bg-gold-400 hover:text-forest-950 transition-colors"
+                        >
+                          <FileText className="h-3 w-3" aria-hidden="true" />
+                          <span>PDF Ekli</span>
+                        </a>
+                      ) : null}
                     </div>
                     <h2 className="text-base font-semibold text-forest-900">{cert.title}</h2>
                     <p className="text-xs text-ink-500">{cert.authority}</p>

@@ -3,6 +3,8 @@
 import { useRef, useState, type ChangeEvent } from "react";
 import { ExternalLink, FileText, Loader2, Upload, X } from "lucide-react";
 
+const MAX_PDF_BYTES = 4 * 1024 * 1024; // 4 MB (Vercel serverless body limiti altında)
+
 interface DocumentUploaderProps {
   readonly name: string;
   readonly value: string;
@@ -25,6 +27,21 @@ export function DocumentUploader({
     if (!file) return;
 
     setError(null);
+
+    const isPdf =
+      file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf");
+    if (!isPdf) {
+      setError("Yalnızca PDF (.pdf) formatında belge yüklenebilir.");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
+    if (file.size > MAX_PDF_BYTES) {
+      setError("PDF dosya boyutu en fazla 4 MB olabilir.");
+      if (fileInputRef.current) fileInputRef.current.value = "";
+      return;
+    }
+
     setUploading(true);
 
     try {
@@ -38,15 +55,27 @@ export function DocumentUploader({
         body: formData,
       });
 
-      const body = (await response.json()) as { url?: string; error?: string };
+      if (response.status === 413) {
+        setError("Dosya boyutu sunucu sınırını (4 MB) aşıyor. Lütfen daha küçük bir PDF yükleyin.");
+        return;
+      }
+
+      const rawText = await response.text();
+      let body: { url?: string; error?: string } = {};
+      try {
+        body = JSON.parse(rawText) as { url?: string; error?: string };
+      } catch {
+        // Non-JSON response fallback
+      }
+
       if (!response.ok || !body.url) {
-        setError(body.error ?? "Doküman yüklenemedi.");
+        setError(body.error ?? "PDF yüklenemedi. Lütfen tekrar deneyin.");
         return;
       }
 
       onChange(body.url);
     } catch {
-      setError("Ağ hatası nedeniyle doküman yüklenemedi.");
+      setError("Bağlantı hatası nedeniyle PDF yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.");
     } finally {
       setUploading(false);
       if (fileInputRef.current) {
@@ -60,7 +89,7 @@ export function DocumentUploader({
       <input
         ref={fileInputRef}
         type="file"
-        accept="application/pdf,image/jpeg,image/png,image/webp"
+        accept="application/pdf,.pdf"
         onChange={handleFileChange}
         className="hidden"
       />
@@ -100,21 +129,21 @@ export function DocumentUploader({
         {uploading ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-            <span>Doküman Yükleniyor...</span>
+            <span>PDF Yükleniyor...</span>
           </>
         ) : (
           <>
             <Upload className="h-4 w-4 text-leaf-600" aria-hidden="true" />
             <span>
-              {value ? "Farklı Belge Yükle" : "Bilgisayardan Belge / PDF Yükle"} (PDF, JPG, PNG ·
-              Maks. 10 MB)
+              {value ? "Farklı PDF Yükle" : "Bilgisayardan PDF Belge Yükle"} (Yalnızca PDF · Maks.
+              4 MB)
             </span>
           </>
         )}
       </button>
 
       {error ? (
-        <p role="alert" className="text-xs text-red-700 leading-relaxed">
+        <p role="alert" className="text-xs font-medium text-red-700 leading-relaxed">
           {error}
         </p>
       ) : null}
@@ -124,7 +153,7 @@ export function DocumentUploader({
         type="text"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="Veya doğrudan https:// belge bağlantısı yapıştırın (isteğe bağlı)"
+        placeholder="Veya doğrudan https:// PDF bağlantısı yapıştırın (isteğe bağlı)"
         className="w-full bg-paper border border-hairline px-3.5 py-2 text-xs text-ink-900 rounded-xs focus:border-forest-900 focus:outline-none tabular-meta"
       />
     </div>
