@@ -1,3 +1,4 @@
+import { SITE_MEDIA } from "@/data/media";
 import type { ProjectItem } from "@/types/domain";
 
 export const projectsData: readonly ProjectItem[] = [
@@ -18,7 +19,7 @@ export const projectsData: readonly ProjectItem[] = [
       "Ek-1 kapsamındaki tesisin sürekli çevre danışmanlığı, emisyon-atıksu çevre izni yenilemesi ve SKDM veri altyapısının kurulması.",
     outcome:
       "Birleşik çevre denetimi sıfır uygunsuzlukla tamamlandı; 5 yıllık Çevre İzni kesintisiz yenilendi.",
-    image: "/images/grid-infrastructure.jpg",
+    image: SITE_MEDIA.gridInfrastructure,
     imageAlt: "Organize sanayi bölgesinde entegre metal üretim tesisi çevre yönetimi",
     featured: true,
   },
@@ -35,7 +36,7 @@ export const projectsData: readonly ProjectItem[] = [
       "İnşaat ve işletme dönemi ÇED taahhüt izleme raporları, akustik gürültü ölçümleri ve flora-fauna koruma protokollerinin koordinasyonu.",
     outcome:
       "Tüm periyodik ÇED izleme raporları Bakanlık onayından ek revizyon gerekmeksizin geçti.",
-    image: "/images/energy-wind.jpg",
+    image: SITE_MEDIA.energyWind,
     imageAlt: "Trakya bölgesinde rüzgar enerjisi santrali çevresel izleme projesi",
     featured: true,
   },
@@ -52,7 +53,7 @@ export const projectsData: readonly ProjectItem[] = [
       "14 MWp GES yatırımı için Proje Tanıtım Dosyası hazırlanması, kurum görüşlerinin tamamlanması ve Kapsam 2 karbon azaltım projeksiyonu.",
     outcome:
       "Planlanan yatırım takviminden önce ÇED Gerekli Değildir kararı alınarak saha kurulumuna geçildi.",
-    image: "/images/solar-facility.jpg",
+    image: SITE_MEDIA.solarFacility,
     imageAlt: "Güneş enerjisi santrali proje tanıtım dosyası ve karbon azaltım analizi",
     featured: true,
   },
@@ -69,7 +70,7 @@ export const projectsData: readonly ProjectItem[] = [
       "ISO 14064-1 kurumsal sera gazı envanteri, ISO 14046 su ayak izi çalışması ve Sıfır Atık yönetim sisteminin tüm işletme birimlerine entegrasyonu.",
     outcome:
       "Avrupa ana alıcılarının tedarikçi ESG denetim kriterleri eksiksiz karşılandı; Sıfır Atık Belgesi alındı.",
-    image: "/images/canopy-forest.jpg",
+    image: SITE_MEDIA.canopyForest,
     imageAlt: "Tekstil üretiminde sürdürülebilir su ve karbon ayak izi yönetimi",
   },
   {
@@ -85,7 +86,7 @@ export const projectsData: readonly ProjectItem[] = [
       "45.000 m² kapalı alana sahip lojistik merkezinde geçici atık depolama revizyonu, 3 yıllık Endüstriyel Atık Yönetim Planı ve ambalaj beyan kontrolü.",
     outcome:
       "Ambalaj ve palet atıklarında %68 geri kazanım oranına ulaşıldı; İl Müdürlüğü onayı tamamlandı.",
-    image: "/images/grid-infrastructure.jpg",
+    image: SITE_MEDIA.gridInfrastructure,
     imageAlt: "Lojistik ve altyapı kampüsünde sıfır atık sistemi kurulumu",
   },
   {
@@ -101,7 +102,7 @@ export const projectsData: readonly ProjectItem[] = [
       "Biyolojik arıtma tesisi performans değerlendirmesi, GFB ve Atıksu Deşarjı konulu Çevre İzni başvurusu ile periyodik SKKY numune takibi.",
     outcome:
       "Çıkış suyu KOİ ve AKM parametreleri yönetmelik sınır değerlerinin %35 altına indirildi.",
-    image: "/images/solar-facility.jpg",
+    image: SITE_MEDIA.solarFacility,
     imageAlt: "Gıda üretim tesisinde çevre izni ve arıtma performans izleme",
   },
   {
@@ -117,7 +118,7 @@ export const projectsData: readonly ProjectItem[] = [
       "Kapasite artışı Proje Tanıtım Dosyası, PM10 toz dağılım modellemesi ve doğaya yeniden kazandırma planı teknik revizyonu.",
     outcome:
       "Hava kalitesi sınır değerlerine tam uyum kanıtlanarak kapasite artışı onayı sonuçlandırıldı.",
-    image: "/images/hero-forest.jpg",
+    image: SITE_MEDIA.heroForest,
     imageAlt: "Madencilik sahasında toz modellemesi ve doğaya yeniden kazandırma planlaması",
   },
 ];

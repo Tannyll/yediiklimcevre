@@ -1,4 +1,7 @@
+.env
+.env.*
 public/img.png
 public/logo.pdf
+data
 .idea
 .vscode

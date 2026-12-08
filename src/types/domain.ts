@@ -69,6 +69,7 @@ export interface ProjectItem {
   readonly image: string;
   readonly imageAlt: string;
   readonly featured?: boolean;
+  readonly published?: boolean;
 }
 
 export type ArticleCategory =
@@ -94,6 +95,32 @@ export interface ArticleItem {
   readonly excerpt: string;
   readonly keyTakeaways: readonly string[];
   readonly sections: readonly ArticleSection[];
+  readonly published?: boolean;
+}
+
+export type ContactRequestStatus = "new" | "reviewed" | "completed" | "archived";
+
+export interface ContactRequestItem {
+  readonly id: string;
+  readonly referenceCode: string;
+  readonly fullName: string;
+  readonly companyName: string;
+  readonly email: string;
+  readonly phone: string;
+  readonly serviceSlug: string;
+  readonly message: string;
+  readonly status: ContactRequestStatus;
+  readonly createdAt: string;
+}
+
+export interface SiteContactSettings {
+  readonly phone: string;
+  readonly whatsapp: string;
+  readonly email: string;
+  readonly workingHours: string;
+  readonly addressLine1: string;
+  readonly addressLine2: string;
+  readonly serviceCoverage: string;
 }
 
 export interface CertificationItem {
@@ -106,6 +133,7 @@ export interface CertificationItem {
   readonly summary: string;
   readonly scopeDetails: readonly string[];
   readonly legalBasis: string;
+  readonly documentUrl?: string;
 }
 
 export interface ContactFormPayload {

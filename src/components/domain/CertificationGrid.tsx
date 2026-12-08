@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, FileCheck2, Scale } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import type { CertificationItem } from "@/types/domain";
 import { Modal } from "@/components/ui/Modal";
 import { Tag } from "@/components/ui/Tag";
+import { CertificationDetailBody } from "@/components/domain/CertificationDetailBody";
 import { cn } from "@/lib/cn";
 
 interface CertificationGridProps {
@@ -100,42 +101,7 @@ export function CertificationGrid({
         title={selected?.title ?? ""}
         subtitle={selected ? `${selected.code} — ${selected.category}` : undefined}
       >
-        {selected ? (
-          <div className="space-y-5">
-            <div className="grid gap-3 sm:grid-cols-2 border border-hairline bg-alabaster p-4 rounded-xs text-xs">
-              <div className="space-y-1">
-                <p className="tabular-meta uppercase tracking-[0.14em] text-gold-600 flex items-center gap-1.5">
-                  <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Kurum / Standart
-                </p>
-                <p className="text-ink-900 font-medium">{selected.authority}</p>
-              </div>
-              <div className="space-y-1">
-                <p className="tabular-meta uppercase tracking-[0.14em] text-gold-600 flex items-center gap-1.5">
-                  <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-                  Yasal Dayanak
-                </p>
-                <p className="text-ink-900 font-medium">{selected.legalBasis}</p>
-              </div>
-            </div>
-
-            <p className="text-sm leading-relaxed text-ink-700">{selected.summary}</p>
-
-            <div className="space-y-2.5">
-              <p className="tabular-meta text-[11px] uppercase tracking-[0.15em] text-forest-900 font-medium">
-                Yetkinlik ve Hizmet Kapsamı
-              </p>
-              <ul className="space-y-2">
-                {selected.scopeDetails.map((detail) => (
-                  <li key={detail} className="flex items-start gap-2.5 text-sm text-ink-700">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" aria-hidden="true" />
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ) : null}
+        {selected ? <CertificationDetailBody certification={selected} /> : null}
       </Modal>
     </>
   );

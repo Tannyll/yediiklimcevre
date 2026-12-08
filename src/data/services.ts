@@ -1,3 +1,4 @@
+import { SITE_MEDIA } from "@/data/media";
 import type { ServiceItem } from "@/types/domain";
 
 export const servicesData: readonly ServiceItem[] = [
@@ -12,7 +13,7 @@ export const servicesData: readonly ServiceItem[] = [
     overview:
       "Yatırımların proje aşamasındaki ön fizibilitesinden işletme dönemindeki periyodik denetimlere kadar tüm çevresel yükümlülüklerde işveren ile kamu kurumları arasında teknik koordinasyonu üstleniyoruz. Ek-1 ve Ek-2 kapsamındaki tesislerde çevre yönetimi, iç tetkik, uygunsuzluk giderme ve kurumsal çevre eğitimlerini sistematik olarak yürütüyoruz.",
     icon: "shield-check",
-    image: "/images/canopy-forest.jpg",
+    image: SITE_MEDIA.canopyForest,
     imageAlt: "Doğal orman ekosistemi ve çevre koruma yönetimi",
     scope: [
       "Aylık periyodik tesis saha ziyaretleri ve uygunsuzluk tespit tutanakları",
@@ -82,7 +83,7 @@ export const servicesData: readonly ServiceItem[] = [
     overview:
       "Yatırım takviminin en kritik eşiklerinden biri olan Çevresel Etki Değerlendirmesi süreçlerini, saha etüdünden kurum görüşlerinin toplanmasına kadar titizlikle yönetiyoruz. ÇED Yönetmeliği Ek-1 ve Ek-2 listelerindeki projeler için teknik tutarlılığı yüksek dosyalar hazırlıyor, inceleme-değerlendirme komisyonu süreçlerini takip ediyoruz.",
     icon: "file-search",
-    image: "/images/energy-wind.jpg",
+    image: SITE_MEDIA.energyWind,
     imageAlt: "Yenilenebilir enerji yatırımı ve çevresel etki değerlendirmesi",
     scope: [
       "Yatırım öncesi ÇED kapsam tespiti ve ön fizibilite değerlendirmesi",
@@ -152,7 +153,7 @@ export const servicesData: readonly ServiceItem[] = [
     overview:
       "Hava emisyonu, atıksu deşarjı, çevresel gürültü, derin deniz deşarjı ve atık geri kazanım/bertaraf lisans konularında tesisinizin tüm başvuru dosyalarını mevzuat standartlarına uygun hazırlıyoruz. EÇBS üzerinden yürütülen tüm yazışmaları ve süre kısıtlarını kesintisiz izliyoruz.",
     icon: "clipboard-check",
-    image: "/images/grid-infrastructure.jpg",
+    image: SITE_MEDIA.gridInfrastructure,
     imageAlt: "Altyapı ve sanayi tesislerinde izin ve lisans süreç yönetimi",
     scope: [
       "İl Müdürlüğü Uygunluk Yazısı başvuru ve saha hazırlık süreci",
@@ -222,7 +223,7 @@ export const servicesData: readonly ServiceItem[] = [
     overview:
       "Sanayi, depolama, enerji ve üretim tesislerinin faaliyet konusu, kapasitesi ve yer seçimi kriterleri değerlendirilerek Gayri Sıhhî Müessese (GSM) sınıfı belirlenir. Yer seçimi ve tesis kurma izninden deneme iznine, itfaiye ve sağlık koruma bandı görüşlerinden nihai İşyeri Açma ve Çalışma Ruhsatı alımına kadar tüm kamu kurumu koordinasyonunu yürütüyoruz.",
     icon: "building",
-    image: "/images/grid-infrastructure.jpg",
+    image: SITE_MEDIA.gridInfrastructure,
     imageAlt: "Sanayi tesislerinde GSM ruhsatı ve işyeri açma çalışma ruhsatı süreçleri",
     scope: [
       "Tesis faaliyet konusu ve kapasitesine göre 1., 2. ve 3. Sınıf GSM kapsam tespiti",
@@ -292,7 +293,7 @@ export const servicesData: readonly ServiceItem[] = [
     overview:
       "Tehlikeli ve tehlikesiz atıkların kaynağında azaltılması, doğru kodlanması, geçici depolanması ve lisanslı bertaraf/geri kazanım tesislerine sevk edilmesi süreçlerini sistematik hale getiriyoruz. İşletmelerin Temel, Gümüş, Altın ve Platin seviye Sıfır Atık Belgelerini alabilmesi için fiziksel altyapı ve dokümantasyon kurulumunu yönetiyoruz.",
     icon: "recycle",
-    image: "/images/solar-facility.jpg",
+    image: SITE_MEDIA.solarFacility,
     imageAlt: "Sürdürülebilir tesis yönetimi ve döngüsel kaynak kullanımı",
     scope: [
       "3 yıllık Endüstriyel Atık Yönetim Planı (EAYP) hazırlanması ve İl Müdürlüğü onayı",
@@ -362,7 +363,7 @@ export const servicesData: readonly ServiceItem[] = [
     overview:
       "Avrupa Yeşil Mutabakatı ve Sınırda Karbon Düzenleme Mekanizması (SKDM / CBAM), ihracatçı sanayi kuruluşları için karbon yönetimini doğrudan ticari rekabet unsuruna dönüştürdü. Doğrulanabilir veri mimarisiyle Kapsam 1, 2 ve 3 emisyon envanterlerinizi oluşturuyor, üçüncü taraf doğrulama denetimlerine hazır hale getiriyoruz.",
     icon: "leaf",
-    image: "/images/hero-forest.jpg",
+    image: SITE_MEDIA.heroForest,
     imageAlt: "İklim değişikliği uyumu, karbon yönetimi ve doğal ekosistemler",
     scope: [
       "ISO 14064-1 standardına uygun kurumsal sera gazı envanteri hesaplaması (Kapsam 1-2-3)",
@@ -432,7 +433,7 @@ export const servicesData: readonly ServiceItem[] = [
     overview:
       "Çevre mevzuatında sınır değerlerin sağlanması, yalnızca ölçüm yaptırmakla değil ölçüm parametrelerinin doğru belirlenmesi ve sonuçların prosesle ilişkilendirilmesiyle mümkündür. Tesisinizin tabi olduğu tüm periyodik ölçümleri akredite laboratuvarlarla koordine ediyor, teknik raporları mevzuat sınır değerlerine göre denetliyoruz.",
     icon: "activity",
-    image: "/images/grid-infrastructure.jpg",
+    image: SITE_MEDIA.gridInfrastructure,
     imageAlt: "Endüstriyel tesislerde çevresel ölçüm ve emisyon kontrolü",
     scope: [
       "Tesis prosesine göre zorunlu emisyon ve imisyon ölçüm parametrelerinin belirlenmesi",

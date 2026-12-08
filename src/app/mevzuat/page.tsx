@@ -1,10 +1,12 @@
 import { buildPageMetadata } from "@/lib/seo";
-import { contentRepository } from "@/lib/repositories/content-repository";
+import { dynamicContentRepository } from "@/lib/repositories/content-repository";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ArticlesExplorer } from "@/components/domain/ArticlesExplorer";
 import { CtaBand } from "@/components/domain/CtaBand";
+
+export const revalidate = 3600;
 
 export const metadata = buildPageMetadata({
   title: "Mevzuat ve Yayınlar",
@@ -13,14 +15,15 @@ export const metadata = buildPageMetadata({
   path: "/mevzuat",
 });
 
-export default function LegislationPage() {
-  const articles = contentRepository.getArticles();
-  const categories = contentRepository.getArticleCategories();
+export default async function LegislationPage() {
+  const [articles, categories] = await Promise.all([
+    dynamicContentRepository.getArticles(),
+    dynamicContentRepository.getArticleCategories(),
+  ]);
 
   return (
     <>
       <PageHeader
-        code="MVZ-04 / MEVZUAT BÜLTENİ"
         eyebrow="Mevzuat & Teknik Yayınlar"
         title="Çevre mevzuatındaki değişimleri işletmeler için özetliyoruz."
         description="Sanayi ve yatırım süreçlerini doğrudan etkileyen yönetmelik hükümleri, beyan tarihleri ve sürdürülebilirlik standartlarına ilişkin teknik değerlendirme notları."

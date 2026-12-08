@@ -1,9 +1,11 @@
 node_modules
 .next
 out
+data
 .git
 .idea
 .vscode
+.env*
 *.log
 .DS_Store
 public/logo.pdf

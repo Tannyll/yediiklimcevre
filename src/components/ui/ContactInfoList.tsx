@@ -1,15 +1,18 @@
 import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import type { ResolvedSiteContact } from "@/lib/repositories/settings-repository";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { cn } from "@/lib/cn";
 
 interface ContactInfoListProps {
+  readonly contact: ResolvedSiteContact;
   readonly tone?: "light" | "dark";
   readonly compact?: boolean;
   readonly showTaxInfo?: boolean;
 }
 
 export function ContactInfoList({
+  contact,
   tone = "light",
   compact = false,
   showTaxInfo = false,
@@ -29,14 +32,14 @@ export function ContactInfoList({
             {siteConfig.contact.headquarters.title}
           </p>
           <p className={cn("leading-relaxed", mutedClass)}>
-            {siteConfig.contact.headquarters.addressLine1}
+            {contact.addressLine1}
             <br />
-            {siteConfig.contact.headquarters.addressLine2}
+            {contact.addressLine2}
           </p>
         </div>
       </li>
 
-      {siteConfig.contact.phone ? (
+      {contact.phone ? (
         <li className="flex items-start gap-3">
           <Phone className={cn("h-4 w-4 mt-0.5 shrink-0", iconClass)} strokeWidth={1.6} />
           <div>
@@ -44,16 +47,16 @@ export function ContactInfoList({
               Telefon
             </p>
             <a
-              href={siteConfig.contact.phoneHref}
+              href={contact.phoneHref}
               className={cn("hover:underline underline-offset-4 transition-colors", textClass)}
             >
-              {siteConfig.contact.phone}
+              {contact.phone}
             </a>
           </div>
         </li>
       ) : null}
 
-      {siteConfig.contact.whatsapp ? (
+      {contact.whatsapp ? (
         <li className="flex items-start gap-3">
           <WhatsAppIcon className={cn("h-4 w-4 mt-0.5 shrink-0", iconClass)} />
           <div>
@@ -61,12 +64,12 @@ export function ContactInfoList({
               WhatsApp
             </p>
             <a
-              href={siteConfig.contact.whatsappHref}
+              href={contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className={cn("hover:underline underline-offset-4 transition-colors", textClass)}
             >
-              {siteConfig.contact.whatsapp}
+              {contact.whatsapp}
             </a>
           </div>
         </li>
@@ -79,10 +82,10 @@ export function ContactInfoList({
             E-Posta
           </p>
           <a
-            href={siteConfig.contact.emailHref}
+            href={contact.emailHref}
             className={cn("hover:underline underline-offset-4 transition-colors", textClass)}
           >
-            {siteConfig.contact.email}
+            {contact.email}
           </a>
         </div>
       </li>
@@ -109,7 +112,7 @@ export function ContactInfoList({
             <p className={cn("text-[11px] font-medium uppercase tracking-[0.1em] mb-0.5", labelClass)}>
               Çalışma Saatleri
             </p>
-            <p className={mutedClass}>{siteConfig.contact.workingHours}</p>
+            <p className={mutedClass}>{contact.workingHours}</p>
           </div>
         </li>
       ) : null}

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { buildPageMetadata } from "@/lib/seo";
-import { contentRepository } from "@/lib/repositories/content-repository";
+import { certificationRepository } from "@/lib/repositories/certification-repository";
+import { SITE_MEDIA } from "@/data/media";
 import { siteConfig } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -44,8 +45,10 @@ const DISCIPLINES = [
   { role: "İklim & Karbon Uzmanlığı", focus: "ISO 14064-1 envanteri, ISO 14067 ürün ayak izi ve AB SKDM (CBAM) raporlaması" },
 ] as const;
 
-export default function AboutPage() {
-  const certifications = contentRepository.getCertifications();
+export const revalidate = 3600;
+
+export default async function AboutPage() {
+  const certifications = await certificationRepository.list();
 
   return (
     <>
@@ -95,7 +98,7 @@ export default function AboutPage() {
             <div className="lg:col-span-6 space-y-5">
               <div className="relative aspect-[16/10] w-full overflow-hidden border border-hairline bg-forest-950 rounded-xs">
                 <Image
-                  src="/images/energy-wind.jpg"
+                  src={SITE_MEDIA.energyWind}
                   alt="Yenilenebilir enerji ve çevre mühendisliği saha perspektifi"
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"

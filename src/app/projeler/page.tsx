@@ -1,10 +1,12 @@
 import { buildPageMetadata } from "@/lib/seo";
-import { contentRepository } from "@/lib/repositories/content-repository";
+import { dynamicContentRepository } from "@/lib/repositories/content-repository";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ProjectsExplorer } from "@/components/domain/ProjectsExplorer";
 import { CtaBand } from "@/components/domain/CtaBand";
+
+export const revalidate = 3600;
 
 export const metadata = buildPageMetadata({
   title: "Projeler ve Referanslar",
@@ -13,14 +15,15 @@ export const metadata = buildPageMetadata({
   path: "/projeler",
 });
 
-export default function ProjectsPage() {
-  const projects = contentRepository.getProjects();
-  const sectors = contentRepository.getProjectSectors();
+export default async function ProjectsPage() {
+  const [projects, sectors] = await Promise.all([
+    dynamicContentRepository.getProjects(),
+    dynamicContentRepository.getProjectSectors(),
+  ]);
 
   return (
     <>
       <PageHeader
-        code="PRJ-03 / SAHA ÇALIŞMALARI"
         eyebrow="Projeler & Referanslar"
         title="Sektör bazlı tamamlanmış çevre mühendisliği çalışmaları."
         description="Gizlilik sözleşmeleri gereği kurum ünvanları anonimleştirilerek; lokasyon, sektör, mevzuat kapsamı ve teknik çıktılar ekseninde özetlenen örnek proje seçkimiz."

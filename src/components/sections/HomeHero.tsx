@@ -1,9 +1,13 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { heroSlidesData } from "@/data/hero-slides";
+import type { HeroSlide } from "@/data/hero-slides";
 import { Container } from "@/components/ui/Container";
 import { ActionLink } from "@/components/ui/Button";
 import { HeroVisualShowcase } from "@/components/domain/HeroVisualShowcase";
+
+interface HomeHeroProps {
+  readonly slides: readonly HeroSlide[];
+}
 
 const QUICK_PATHS = [
   { label: "Çevre Danışmanlık & İç Tetkik", href: "/hizmetlerimiz/cevre-danismanlik-ve-yonetim" },
@@ -11,7 +15,7 @@ const QUICK_PATHS = [
   { label: "GSM Ruhsatı ve İşyeri Açma", href: "/hizmetlerimiz/gsm-ruhsati-ve-isyeri-acma-islemleri" },
 ] as const;
 
-export function HomeHero() {
+export function HomeHero({ slides }: HomeHeroProps) {
   return (
     <section className="bg-paper pt-12 pb-16 sm:pt-16 md:pt-20 md:pb-24 border-b border-hairline">
       <Container>
@@ -46,7 +50,7 @@ export function HomeHero() {
 
         {/* Split architectural showcase: controlled 01/03 visual slider + sculptural brand panel */}
         <div className="grid lg:grid-cols-12 border border-hairline bg-forest-900 overflow-hidden rounded-xs">
-          <HeroVisualShowcase slides={heroSlidesData} />
+          <HeroVisualShowcase slides={slides} />
 
           {/* Sculptural deep-pine brand anchor panel referencing the logo's "7" */}
           <div className="relative lg:col-span-4 bg-forest-900 text-alabaster p-7 sm:p-9 flex flex-col justify-between overflow-hidden">

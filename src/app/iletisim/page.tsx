@@ -2,12 +2,15 @@ import { Suspense } from "react";
 import { Building2, Globe2 } from "lucide-react";
 import { buildPageMetadata } from "@/lib/seo";
 import { contentRepository } from "@/lib/repositories/content-repository";
+import { settingsRepository } from "@/lib/repositories/settings-repository";
 import { siteConfig } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { ContactInfoList } from "@/components/ui/ContactInfoList";
 import { ContactForm } from "@/components/domain/ContactForm";
+
+export const revalidate = 3600;
 
 export const metadata = buildPageMetadata({
   title: "İletişim",
@@ -16,8 +19,9 @@ export const metadata = buildPageMetadata({
   path: "/iletisim",
 });
 
-export default function ContactPage() {
+export default async function ContactPage() {
   const services = contentRepository.getServices();
+  const contact = await settingsRepository.getContactSettings();
 
   return (
     <>
@@ -42,7 +46,7 @@ export default function ContactPage() {
                   </h2>
                 </div>
 
-                <ContactInfoList tone="light" showTaxInfo />
+                <ContactInfoList contact={contact} tone="light" showTaxInfo />
               </div>
 
               <div className="border border-hairline bg-sage-50 p-6 sm:p-7 rounded-xs space-y-4">
@@ -69,9 +73,7 @@ export default function ContactPage() {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-leaf-600">
                       Saha Hizmet Kapsamı
                     </p>
-                    <p className="leading-relaxed text-ink-700">
-                      {siteConfig.contact.serviceCoverage}.
-                    </p>
+                    <p className="leading-relaxed text-ink-700">{contact.serviceCoverage}.</p>
                   </div>
                 </div>
               </div>

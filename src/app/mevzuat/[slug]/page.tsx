@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar, Clock, Scale } from "lucide-react";
-import { contentRepository } from "@/lib/repositories/content-repository";
+import { dynamicContentRepository } from "@/lib/repositories/content-repository";
 import { buildPageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -10,19 +10,23 @@ import { Tag } from "@/components/ui/Tag";
 import { ArticleCard } from "@/components/domain/ArticleCard";
 import { CtaBand } from "@/components/domain/CtaBand";
 
+export const revalidate = 3600;
+export const dynamicParams = true;
+
 interface ArticleDetailPageProps {
   readonly params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  return contentRepository.getArticles().map((article) => ({
+  const articles = await dynamicContentRepository.getArticles();
+  return articles.map((article) => ({
     slug: article.slug,
   }));
 }
 
 export async function generateMetadata({ params }: ArticleDetailPageProps) {
   const { slug } = await params;
-  const article = contentRepository.getArticleBySlug(slug);
+  const article = await dynamicContentRepository.getArticleBySlug(slug);
   if (!article) {
     return buildPageMetadata({ title: "Yayın Bulunamadı" });
   }
@@ -36,28 +40,26 @@ export async function generateMetadata({ params }: ArticleDetailPageProps) {
 
 export default async function ArticleDetailPage({ params }: ArticleDetailPageProps) {
   const { slug } = await params;
-  const article = contentRepository.getArticleBySlug(slug);
+  const article = await dynamicContentRepository.getArticleBySlug(slug);
   if (!article) notFound();
 
-  const relatedArticles = contentRepository.getRelatedArticles(article.slug, 2);
+  const relatedArticles = await dynamicContentRepository.getRelatedArticles(article.slug, 2);
 
   return (
     <>
       <PageHeader
-        code={`${article.code} / TEKNİK NOT`}
         eyebrow={article.category}
         title={article.title}
         description={article.excerpt}
         breadcrumbs={[
           { label: "Mevzuat & Yayınlar", href: "/mevzuat" },
-          { label: article.code },
+          { label: article.category },
         ]}
       />
 
       <Section tone="alabaster" spacing="lg" bordered={false}>
         <Container narrow>
-          {/* Metadata strip */}
-          <div className="flex flex-wrap items-center gap-6 pb-8 mb-10 border-b border-hairline text-xs text-ink-500 tabular-meta">
+          <div className="flex flex-wrap items-center gap-6 pb-8 mb-10 border-b border-hairline text-xs text-ink-500">
             <Tag tone="gold">{article.category}</Tag>
             <span className="inline-flex items-center gap-1.5">
               <Calendar className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
@@ -67,15 +69,14 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
               <Clock className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
               {article.readTime}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-forest-900">
+            <span className="inline-flex items-center gap-1.5 text-forest-900 font-medium">
               <Scale className="h-3.5 w-3.5 text-gold-600" aria-hidden="true" />
               {article.regulationRef}
             </span>
           </div>
 
-          {/* Executive summary / key takeaways */}
           <div className="mb-12 bg-sage-50 border border-hairline border-l-[3px] border-l-gold-500 p-6 sm:p-8 rounded-xs space-y-4">
-            <p className="tabular-meta text-[11px] uppercase tracking-[0.16em] text-forest-900 font-medium">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-forest-900">
               Öne Çıkan Teknik Noktalar
             </p>
             <ul className="space-y-2.5 text-sm leading-relaxed text-ink-700">
@@ -88,7 +89,6 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             </ul>
           </div>
 
-          {/* Article body */}
           <article className="space-y-10">
             {article.sections.map((section) => (
               <section key={section.heading} className="space-y-4">
@@ -96,10 +96,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className="text-[15.5px] leading-[1.8] text-ink-700"
-                  >
+                  <p key={paragraph} className="text-[15.5px] leading-[1.8] text-ink-700">
                     {paragraph}
                   </p>
                 ))}
@@ -123,7 +120,6 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
             ))}
           </article>
 
-          {/* Legal disclaimer */}
           <div className="mt-14 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <p className="text-xs leading-relaxed text-ink-500 max-w-xl">
               Bu teknik not bilgilendirme amaçlıdır. Tesisinizin özel koşulları ve güncel Resmi
@@ -144,7 +140,7 @@ export default async function ArticleDetailPage({ params }: ArticleDetailPagePro
         <Section tone="sage" spacing="md">
           <Container>
             <div className="mb-8 space-y-2">
-              <p className="tabular-meta text-[11px] uppercase tracking-[0.16em] text-gold-600">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf-600">
                 İlgili Teknik Notlar
               </p>
               <h2 className="font-editorial text-3xl text-forest-900">Diğer mevzuat yayınları</h2>

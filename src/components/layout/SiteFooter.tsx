@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { contentRepository } from "@/lib/repositories/content-repository";
+import { settingsRepository } from "@/lib/repositories/settings-repository";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Container } from "@/components/ui/Container";
 import { ContactInfoList } from "@/components/ui/ContactInfoList";
 
-export function SiteFooter() {
+export async function SiteFooter() {
   const services = contentRepository.getServices();
+  const contact = await settingsRepository.getContactSettings();
 
   return (
     <footer className="bg-forest-950 text-alabaster border-t border-white/10">
@@ -69,7 +71,7 @@ export function SiteFooter() {
             <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">
               İletişim
             </h3>
-            <ContactInfoList tone="dark" compact showTaxInfo={false} />
+            <ContactInfoList contact={contact} tone="dark" compact showTaxInfo={false} />
           </div>
         </div>
       </Container>

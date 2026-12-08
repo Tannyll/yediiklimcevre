@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, useTransition, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
 import { CheckCircle2, Send } from "lucide-react";
 import type { ContactFormErrors, ContactFormPayload, ServiceItem } from "@/types/domain";
+import { submitContactRequestAction } from "@/lib/actions/public-actions";
 import { validateContactPayload } from "@/lib/validation/contact";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -33,8 +34,11 @@ export function ContactForm({ services, initialServiceSlug = "" }: ContactFormPr
   const [formState, setFormState] = useState<ContactFormPayload>(() =>
     createInitialState(initialServiceSlug)
   );
+  const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<ContactFormErrors>({});
+  const [generalError, setGeneralError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
     const querySlug = searchParams.get("hizmet");
@@ -51,21 +55,29 @@ export function ContactForm({ services, initialServiceSlug = "" }: ContactFormPr
     if (errors[key]) {
       setErrors((prev) => ({ ...prev, [key]: undefined }));
     }
+    if (generalError) setGeneralError(null);
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const result = validateContactPayload(formState);
-    if (!result.isValid) {
-      setErrors(result.errors);
+    const clientValidation = validateContactPayload(formState);
+    if (!clientValidation.isValid) {
+      setErrors(clientValidation.errors);
       return;
     }
 
-    const referenceCode = `YK-${new Date().getFullYear()}-${String(
-      Math.floor(1000 + Math.random() * 9000)
-    )}`;
-    setSubmittedRef(referenceCode);
-    setErrors({});
+    startTransition(async () => {
+      const result = await submitContactRequestAction(formState, honeypot);
+      if (!result.ok) {
+        if (result.errors) setErrors(result.errors);
+        if (result.generalError) setGeneralError(result.generalError);
+        return;
+      }
+
+      setErrors({});
+      setGeneralError(null);
+      setSubmittedRef(result.referenceCode ?? "YK-ONAY");
+    });
   };
 
   if (submittedRef) {
@@ -74,7 +86,7 @@ export function ContactForm({ services, initialServiceSlug = "" }: ContactFormPr
         <div className="flex items-center gap-3 text-leaf-600">
           <CheckCircle2 className="h-6 w-6 shrink-0" aria-hidden="true" />
           <span className="tabular-meta text-xs uppercase tracking-[0.16em]">
-            Başvuru Kaydı Alındı • {submittedRef}
+            Başvuru Kaydı Alındı · {submittedRef}
           </span>
         </div>
         <h3 className="font-editorial text-3xl text-forest-900">
@@ -110,14 +122,37 @@ export function ContactForm({ services, initialServiceSlug = "" }: ContactFormPr
       noValidate
       className="border border-hairline bg-paper p-7 sm:p-10 rounded-xs space-y-6"
     >
+      {/* Hidden honeypot field to block automated form bots */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="contact-website">Web sitesi</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
+
       <div className="border-b border-hairline pb-5 space-y-1.5">
-        <p className="tabular-meta text-[11px] uppercase tracking-[0.16em] text-gold-600">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-leaf-600">
           Ön Değerlendirme ve İletişim Formu
         </p>
         <h2 className="font-editorial text-2xl sm:text-3xl text-forest-900">
           Tesisiniz veya projeniz hakkında bilgi paylaşın
         </h2>
       </div>
+
+      {generalError ? (
+        <div
+          role="alert"
+          className="border border-red-200 bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-800 rounded-xs"
+        >
+          {generalError}
+        </div>
+      ) : null}
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-1.5">
@@ -249,11 +284,9 @@ export function ContactForm({ services, initialServiceSlug = "" }: ContactFormPr
       </div>
 
       <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-hairline">
-        <p className="tabular-meta text-[11px] text-ink-500">
-          Ortalama teknik dönüş süresi: 1 iş günü
-        </p>
-        <Button type="submit" variant="primary" size="lg">
-          <span>Talebi Gönder</span>
+        <p className="text-xs text-ink-500">Ortalama teknik dönüş süresi: 1 iş günü</p>
+        <Button type="submit" variant="primary" size="lg" disabled={isPending}>
+          <span>{isPending ? "Gönderiliyor..." : "Talebi Gönder"}</span>
           <Send className="h-4 w-4 text-gold-300" aria-hidden="true" />
         </Button>
       </div>

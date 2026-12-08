@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, FileCheck2, Scale } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { CertificationItem } from "@/types/domain";
 import { siteConfig } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Modal } from "@/components/ui/Modal";
+import { CertificationDetailBody } from "@/components/domain/CertificationDetailBody";
 
 interface HomeCredentialsSectionProps {
   readonly certifications: readonly CertificationItem[];
@@ -101,42 +102,7 @@ export function HomeCredentialsSection({ certifications }: HomeCredentialsSectio
         title={selected?.title ?? ""}
         subtitle={selected ? `${selected.code} — ${selected.category}` : undefined}
       >
-        {selected ? (
-          <div className="space-y-5">
-            <div className="grid gap-3 sm:grid-cols-2 border border-hairline bg-alabaster p-4 rounded-xs text-xs">
-              <div className="space-y-1">
-                <p className="font-semibold uppercase tracking-[0.1em] text-gold-600 flex items-center gap-1.5">
-                  <FileCheck2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  Kurum / Standart
-                </p>
-                <p className="text-ink-900 font-medium">{selected.authority}</p>
-              </div>
-              <div className="space-y-1">
-                <p className="font-semibold uppercase tracking-[0.1em] text-gold-600 flex items-center gap-1.5">
-                  <Scale className="h-3.5 w-3.5" aria-hidden="true" />
-                  Yasal Dayanak
-                </p>
-                <p className="text-ink-900 font-medium">{selected.legalBasis}</p>
-              </div>
-            </div>
-
-            <p className="text-sm leading-relaxed text-ink-700">{selected.summary}</p>
-
-            <div className="space-y-2.5">
-              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-forest-900">
-                Hizmet ve Yetkinlik Kapsamı
-              </p>
-              <ul className="space-y-2">
-                {selected.scopeDetails.map((detail) => (
-                  <li key={detail} className="flex items-start gap-2.5 text-sm text-ink-700">
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" aria-hidden="true" />
-                    <span>{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        ) : null}
+        {selected ? <CertificationDetailBody certification={selected} /> : null}
       </Modal>
     </Section>
   );

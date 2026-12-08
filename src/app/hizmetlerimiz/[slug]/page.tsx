@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, FileText, Scale } from "lucide-react";
-import { contentRepository } from "@/lib/repositories/content-repository";
+import {
+  contentRepository,
+  dynamicContentRepository,
+} from "@/lib/repositories/content-repository";
 import { buildPageMetadata } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
@@ -40,7 +43,7 @@ export default async function ServiceDetailPage({ params }: ServiceDetailPagePro
   const service = contentRepository.getServiceBySlug(slug);
   if (!service) notFound();
 
-  const relatedProjects = contentRepository.getProjectsByServiceSlug(service.slug);
+  const relatedProjects = await dynamicContentRepository.getProjectsByServiceSlug(service.slug);
   const allServices = contentRepository.getServices();
 
   return (
