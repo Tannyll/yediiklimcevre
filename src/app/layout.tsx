@@ -7,6 +7,7 @@ import { siteConfig } from "@/data/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { WhatsAppFloatingButton } from "@/components/layout/WhatsAppFloatingButton";
+import { PublicOnly } from "@/components/layout/PublicOnly";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -49,10 +50,14 @@ export default function RootLayout({ children }: { readonly children: ReactNode 
   return (
     <html lang="tr">
       <body className="min-h-screen flex flex-col bg-alabaster text-ink-900">
-        <SiteHeader />
+        <PublicOnly>
+          <SiteHeader />
+        </PublicOnly>
         <main className="flex-1">{children}</main>
-        <SiteFooter />
-        <WhatsAppFloatingButton />
+        <PublicOnly>
+          <SiteFooter />
+          <WhatsAppFloatingButton />
+        </PublicOnly>
       </body>
     </html>
   );

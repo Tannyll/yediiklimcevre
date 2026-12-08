@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink, LogOut } from "lucide-react";
@@ -27,17 +28,30 @@ export function AdminNav({ adminEmail, newRequestsCount }: AdminNavProps) {
   const pathname = usePathname();
 
   return (
-    <div className="bg-forest-950 text-alabaster border-b border-white/10">
-      <Container className="flex flex-wrap items-center justify-between gap-4 py-3.5">
-        <div className="flex flex-wrap items-center gap-6">
-          <div className="flex items-center gap-2.5 pr-4 border-r border-white/15">
-            <span className="h-2 w-2 rounded-full bg-gold-400" aria-hidden="true" />
-            <span className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-300">
-              İçerik Yönetimi
-            </span>
-          </div>
+    <header className="sticky top-0 z-40 bg-forest-950 text-alabaster border-b border-white/10 shadow-sm">
+      {/* Unmistakable top management-mode champagne-gold bar */}
+      <div className="h-[3px] w-full bg-gold-400" aria-hidden="true" />
 
-          <nav aria-label="Yönetim paneli menüsü" className="flex flex-wrap items-center gap-1.5">
+      <Container className="flex flex-wrap items-center justify-between gap-4 py-3.5">
+        <div className="flex flex-wrap items-center gap-5">
+          <Link
+            href={PANEL_PATHS.root}
+            className="inline-flex items-center gap-3 pr-5 border-r border-white/15 shrink-0"
+          >
+            <Image
+              src="/logo-light.png"
+              alt="Yedi İklim Çevre Danışmanlık"
+              width={132}
+              height={35}
+              priority
+              className="h-8 w-auto object-contain"
+            />
+            <span className="tabular-meta px-2 py-0.5 text-[10px] font-semibold uppercase tracking-[0.14em] bg-gold-400 text-forest-950 rounded-xs">
+              VEGA PANEL
+            </span>
+          </Link>
+
+          <nav aria-label="Yönetim paneli menüsü" className="flex flex-wrap items-center gap-1">
             {ADMIN_LINKS.map((item) => {
               const active = item.exact
                 ? pathname === item.href || pathname === `${item.href}/`
@@ -51,8 +65,8 @@ export function AdminNav({ adminEmail, newRequestsCount }: AdminNavProps) {
                   className={cn(
                     "inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xs transition-colors",
                     active
-                      ? "bg-white/12 text-alabaster"
-                      : "text-sage-200/80 hover:text-alabaster hover:bg-white/5"
+                      ? "bg-gold-400/20 text-gold-300 border border-gold-400/40"
+                      : "text-sage-200/80 hover:text-alabaster hover:bg-white/8 border border-transparent"
                   )}
                 >
                   <span>{item.label}</span>
@@ -67,14 +81,14 @@ export function AdminNav({ adminEmail, newRequestsCount }: AdminNavProps) {
           </nav>
         </div>
 
-        <div className="flex items-center gap-4 text-xs">
-          <span className="hidden lg:inline text-sage-200/75 tabular-meta">{adminEmail}</span>
+        <div className="flex items-center gap-3.5 text-xs">
+          <span className="hidden xl:inline text-sage-200/70 tabular-meta">{adminEmail}</span>
           <Link
             href="/"
             target="_blank"
             className="inline-flex items-center gap-1.5 text-sage-100 hover:text-gold-300 transition-colors"
           >
-            <span>Siteyi Gör</span>
+            <span>Canlı Site</span>
             <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
           <form action={logoutAction}>
@@ -88,6 +102,6 @@ export function AdminNav({ adminEmail, newRequestsCount }: AdminNavProps) {
           </form>
         </div>
       </Container>
-    </div>
+    </header>
   );
 }
