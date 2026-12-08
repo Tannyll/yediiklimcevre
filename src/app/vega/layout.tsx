@@ -14,7 +14,14 @@ export const metadata: Metadata = {
 
 export default async function AdminLayout({ children }: { readonly children: ReactNode }) {
   const session = await getCurrentAdminSession();
-  const newRequestsCount = session ? await contactRequestRepository.countNew() : 0;
+  let newRequestsCount = 0;
+  if (session) {
+    try {
+      newRequestsCount = await contactRequestRepository.countNew();
+    } catch (error) {
+      console.error("[admin-layout] Failed to count new requests:", error);
+    }
+  }
 
   return (
     <div className="min-h-[calc(100vh-80px)] bg-alabaster">

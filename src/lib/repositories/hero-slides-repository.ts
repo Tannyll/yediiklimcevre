@@ -4,32 +4,32 @@ import { ensureDatabaseReady } from "@/lib/db/client";
 import { CACHE_TAGS } from "@/lib/repositories/content-repository";
 
 async function queryHeroSlides(): Promise<HeroSlide[]> {
-  const db = await ensureDatabaseReady();
-  const res = await db.execute({
-    sql: "SELECT value_json FROM site_settings WHERE key = 'hero_slides' LIMIT 1",
-    args: [],
-  });
-
-  const raw = res.rows[0]?.value_json;
-  if (typeof raw !== "string") {
-    return [...heroSlidesData];
-  }
-
   try {
+    const db = await ensureDatabaseReady();
+    const res = await db.execute({
+      sql: "SELECT value_json FROM site_settings WHERE key = 'hero_slides' LIMIT 1",
+      args: [],
+    });
+
+    const raw = res.rows[0]?.value_json;
+    if (typeof raw !== "string") {
+      return [...heroSlidesData];
+    }
+
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
       return parsed.map((slide, idx) => ({
         id: String(slide.id || `slide-${idx + 1}`),
         index: String(idx + 1).padStart(2, "0"),
-        image: String(slide.image || "/images/hero-forest.jpg"),
+        image: String(slide.image || heroSlidesData[0].image),
         imageAlt: String(slide.imageAlt || slide.label || "Yedi İklim Çevre Danışmanlık"),
         label: String(slide.label || ""),
         caption: String(slide.caption || ""),
         href: String(slide.href || "/hizmetlerimiz"),
       }));
     }
-  } catch {
-    // Fall back to default slides if JSON is malformed
+  } catch (error) {
+    console.error("[hero-slides-repository] Hero slides read failed, using static fallback:", error);
   }
 
   return [...heroSlidesData];

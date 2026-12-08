@@ -35,6 +35,12 @@ export function getDbClient(): Client {
     return globalForDb.__yediiklimDbClient;
   }
 
+  if (process.env.VERCEL === "1") {
+    throw new Error(
+      "TURSO_DATABASE_URL ortam değişkeni Vercel ortamında tanımlı değil."
+    );
+  }
+
   const dataDir = path.join(process.cwd(), "data");
   if (!fs.existsSync(dataDir)) {
     fs.mkdirSync(dataDir, { recursive: true });

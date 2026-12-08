@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import type { Row } from "@libsql/client";
+import { certificationsData } from "@/data/certifications";
 import { ensureDatabaseReady } from "@/lib/db/client";
 import { CACHE_TAGS } from "@/lib/repositories/content-repository";
 import type { CertificationItem } from "@/types/domain";
@@ -31,11 +32,19 @@ function mapRow(row: Row): CertificationItem {
 }
 
 async function queryAllCertifications(): Promise<CertificationItem[]> {
-  const db = await ensureDatabaseReady();
-  const result = await db.execute(
-    "SELECT * FROM certifications ORDER BY sort_order DESC, updated_at DESC"
-  );
-  return result.rows.map(mapRow);
+  try {
+    const db = await ensureDatabaseReady();
+    const result = await db.execute(
+      "SELECT * FROM certifications ORDER BY sort_order DESC, updated_at DESC"
+    );
+    return result.rows.map(mapRow);
+  } catch (error) {
+    console.error(
+      "[certification-repository] Certifications read failed, using static fallback:",
+      error
+    );
+    return [...certificationsData];
+  }
 }
 
 const getCachedCertifications = unstable_cache(

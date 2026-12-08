@@ -41,15 +41,15 @@ export function resolveSiteContactLinks(settings: SiteContactSettings): Resolved
 }
 
 async function queryContactSettings(): Promise<SiteContactSettings> {
-  const db = await ensureDatabaseReady();
-  const res = await db.execute({
-    sql: "SELECT value_json FROM site_settings WHERE key = 'contact' LIMIT 1",
-    args: [],
-  });
-  const raw = res.rows[0]?.value_json;
-  if (typeof raw !== "string") return DEFAULT_SETTINGS;
-
   try {
+    const db = await ensureDatabaseReady();
+    const res = await db.execute({
+      sql: "SELECT value_json FROM site_settings WHERE key = 'contact' LIMIT 1",
+      args: [],
+    });
+    const raw = res.rows[0]?.value_json;
+    if (typeof raw !== "string") return DEFAULT_SETTINGS;
+
     const parsed = JSON.parse(raw) as Partial<SiteContactSettings>;
     return {
       phone: parsed.phone ?? DEFAULT_SETTINGS.phone,
@@ -60,7 +60,8 @@ async function queryContactSettings(): Promise<SiteContactSettings> {
       addressLine2: parsed.addressLine2 ?? DEFAULT_SETTINGS.addressLine2,
       serviceCoverage: parsed.serviceCoverage ?? DEFAULT_SETTINGS.serviceCoverage,
     };
-  } catch {
+  } catch (error) {
+    console.error("[settings-repository] Settings read failed, using defaults:", error);
     return DEFAULT_SETTINGS;
   }
 }

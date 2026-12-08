@@ -29,8 +29,11 @@ export function isAdminAuthConfigured(): boolean {
   const hasHash = Boolean(process.env.ADMIN_PASSWORD_HASH?.trim());
   const hasDevPassword =
     process.env.NODE_ENV !== "production" && Boolean(process.env.ADMIN_PASSWORD?.trim());
+  const hasSecret =
+    process.env.NODE_ENV !== "production" ||
+    (process.env.AUTH_SECRET?.trim().length ?? 0) >= 16;
 
-  return hasEmail && (hasHash || hasDevPassword);
+  return hasEmail && hasSecret && (hasHash || hasDevPassword);
 }
 
 export function verifyAdminCredentials(email: string, password: string): boolean {

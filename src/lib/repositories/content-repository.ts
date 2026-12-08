@@ -1,6 +1,8 @@
 import { unstable_cache } from "next/cache";
 import type { Row } from "@libsql/client";
+import { articlesData } from "@/data/articles";
 import { certificationsData } from "@/data/certifications";
+import { projectsData } from "@/data/projects";
 import { servicesData } from "@/data/services";
 import { ensureDatabaseReady } from "@/lib/db/client";
 import type {
@@ -66,19 +68,29 @@ function mapRowToArticle(row: Row): ArticleItem {
 }
 
 async function queryAllProjects(): Promise<ProjectItem[]> {
-  const db = await ensureDatabaseReady();
-  const result = await db.execute(
-    "SELECT * FROM projects ORDER BY sort_order DESC, updated_at DESC"
-  );
-  return result.rows.map(mapRowToProject);
+  try {
+    const db = await ensureDatabaseReady();
+    const result = await db.execute(
+      "SELECT * FROM projects ORDER BY sort_order DESC, updated_at DESC"
+    );
+    return result.rows.map(mapRowToProject);
+  } catch (error) {
+    console.error("[content-repository] Projects read failed, using static fallback:", error);
+    return [...projectsData];
+  }
 }
 
 async function queryAllArticles(): Promise<ArticleItem[]> {
-  const db = await ensureDatabaseReady();
-  const result = await db.execute(
-    "SELECT * FROM articles ORDER BY sort_order DESC, updated_at DESC"
-  );
-  return result.rows.map(mapRowToArticle);
+  try {
+    const db = await ensureDatabaseReady();
+    const result = await db.execute(
+      "SELECT * FROM articles ORDER BY sort_order DESC, updated_at DESC"
+    );
+    return result.rows.map(mapRowToArticle);
+  } catch (error) {
+    console.error("[content-repository] Articles read failed, using static fallback:", error);
+    return [...articlesData];
+  }
 }
 
 const getCachedProjects = unstable_cache(queryAllProjects, ["yediiklim-projects-all"], {
@@ -243,17 +255,22 @@ class LibsqlContentRepository implements DynamicContentRepository {
     slug: string,
     options?: { includeDrafts?: boolean }
   ): Promise<ArticleItem | undefined> {
-    const db = await ensureDatabaseReady();
-    const result = await db.execute({
-      sql: "SELECT * FROM articles WHERE slug = ? LIMIT 1",
-      args: [slug],
-    });
-    if (!result.rows[0]) return undefined;
-    const article = mapRowToArticle(result.rows[0]);
-    if (!options?.includeDrafts && article.published === false) {
-      return undefined;
+    try {
+      const db = await ensureDatabaseReady();
+      const result = await db.execute({
+        sql: "SELECT * FROM articles WHERE slug = ? LIMIT 1",
+        args: [slug],
+      });
+      if (!result.rows[0]) return undefined;
+      const article = mapRowToArticle(result.rows[0]);
+      if (!options?.includeDrafts && article.published === false) {
+        return undefined;
+      }
+      return article;
+    } catch (error) {
+      console.error("[content-repository] Article lookup failed, using static fallback:", error);
+      return articlesData.find((article) => article.slug === slug);
     }
-    return article;
   }
 
   async getRelatedArticles(currentSlug: string, limit = 2): Promise<readonly ArticleItem[]> {
