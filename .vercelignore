@@ -1,7 +1,8 @@
-.env
-.env.*
-public/img.png
-public/logo.pdf
-data
-.idea
-.vscode
+/.env
+/.env.*
+/public/img.png
+/public/logo.pdf
+/public/uploads
+/data
+/.idea
+/.vscode
